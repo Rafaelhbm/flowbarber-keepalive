@@ -1,0 +1,18 @@
+# O GitHub desliga workflows agendados após 60 dias sem atividade no repositório.
+name: manter-ativo
+on:
+  schedule:
+    - cron: '0 12 1 * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  commit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          date -u +%FT%TZ > .ultimo-ping
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .ultimo-ping && git commit -m "chore: mantém o agendamento ativo" && git push
